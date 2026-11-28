@@ -28,3 +28,9 @@ samconfig.toml
 Thumbs.db
 '@
 [IO.File]::WriteAllText((Join-Path (Get-Location) ".gitignore"), $g)
+results/
+error_log.txt
+results_log.txt
+report.txt
+sample_preview*.txt
+labels/labels.csv.backup
