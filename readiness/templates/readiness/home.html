@@ -6,86 +6,165 @@
   <title>Forensic Readiness Analyser</title>
   <style>
     :root {
-      --bg: #f3f5f9; --card: #ffffff; --ink: #1b2333; --muted: #5f6b7f;
-      --line: #e2e7ef; --brand: #2f4bbf; --brand-dark: #243a96;
-      --ok-bg: #e3f6e8; --ok: #14692e;
-      --bad-bg: #fde6e4; --bad: #a3231a;
-      --warn-bg: #fff1d6; --warn: #8a4b06;
+      --bg: #f4f6fb; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e5e9f2;
+      --brand: #4f46e5; --brand-dark: #4338ca; --brand-soft: #eef0ff;
+      --ok-bg: #dcfce7; --ok: #166534; --bad-bg: #fee2e2; --bad: #991b1b; --warn-bg: #fef3c7; --warn: #92400e;
+      --radius: 14px; --shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.5; }
-    header { background: linear-gradient(135deg, #1f2f7a, #2f4bbf); color: #fff; padding: 28px 16px 32px; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-    header h1 { margin: 0 0 4px; font-size: 28px; }
-    header p { margin: 0; opacity: .85; }
-    main { margin-top: -18px; padding-bottom: 40px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(20,30,60,.06); }
-    .card h2 { margin: 0 0 12px; font-size: 20px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- header ---------- */
+    header { color: #fff; padding: 34px 0 64px;
+      background: radial-gradient(1200px 300px at 85% -20%, rgba(129,140,248,.55), transparent 60%),
+                  linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #4f46e5 100%); }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.14);
+      display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); }
+    header h1 { margin: 0; font-size: 27px; letter-spacing: -.01em; }
+    header p.sub { margin: 2px 0 0; opacity: .8; font-size: 14.5px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .flow li { display: flex; align-items: center; gap: 8px; font-size: 13px; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18); padding: 5px 12px 5px 6px; border-radius: 999px; }
+    .flow b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; color: var(--brand-dark); font-size: 11px; }
+
+    main { margin-top: -40px; padding-bottom: 40px; }
+
+    /* ---------- cards ---------- */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+    .card h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
     .card h3 { margin: 0 0 12px; font-size: 16px; }
-    .hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
-    textarea { width: 100%; height: 150px; padding: 10px 12px; border: 1px solid #c9d1df;
-      border-radius: 8px; font-family: Consolas, monospace; font-size: 13px; resize: vertical; }
-    textarea:focus, input:focus { outline: 2px solid #9db0f5; border-color: var(--brand); }
-    .row { display: flex; flex-wrap: wrap; gap: 20px; margin: 14px 0; align-items: center; }
-    .row label { font-weight: 600; font-size: 14px; }
-    input[type=number] { width: 110px; padding: 7px 10px; border: 1px solid #c9d1df;
-      border-radius: 8px; font-size: 14px; margin-left: 6px; }
-    input[type=file] { font-size: 13px; margin-left: 6px; }
-    #picked { font-size: 13px; color: var(--brand-dark); margin: 4px 0 0; }
-    #picked span { display: inline-block; background: #e8edff; border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; }
-    button { background: var(--brand); color: #fff; border: 0; border-radius: 8px;
-      padding: 10px 26px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+    .note { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* ---------- form ---------- */
+    textarea { width: 100%; height: 150px; padding: 12px 14px; border: 1px solid #d3dae8; border-radius: 10px;
+      font-family: Consolas, "SFMono-Regular", monospace; font-size: 13px; resize: vertical; background: #fbfcfe; }
+    textarea:focus, input:focus { outline: 3px solid rgba(79,70,229,.25); border-color: var(--brand); }
+    .row { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 6px; align-items: stretch; }
+    .field { flex: 1 1 320px; border: 1px dashed #b9c3da; border-radius: 12px; padding: 12px 14px; background: #fafbff; }
+    .field.small { flex: 0 1 280px; }
+    .field label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 8px; }
+    input[type=number] { width: 120px; padding: 8px 10px; border: 1px solid #d3dae8; border-radius: 8px; font-size: 15px; }
+    input[type=file] { font-size: 13px; max-width: 100%; }
+    input[type=file]::file-selector-button { background: var(--brand-soft); color: var(--brand-dark); border: 0;
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; margin-right: 10px; cursor: pointer; }
+    input[type=file]::file-selector-button:hover { background: #e0e4ff; }
+    #picked { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    #picked span { background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; font-weight: 600; }
+
+    button { background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 11px 26px;
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s, transform .05s, box-shadow .15s;
+      box-shadow: 0 4px 12px rgba(79,70,229,.3); }
     button:hover { background: var(--brand-dark); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid rgba(79,70,229,.35); outline-offset: 2px; }
+    button.busy { opacity: .7; cursor: progress; }
+    button.secondary { background: #fff; color: var(--brand-dark); border: 1px solid #c7ccf5; box-shadow: none; padding: 9px 18px; font-size: 14px; }
+    button.secondary:hover { background: var(--brand-soft); }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .stat { background: #f7f9fd; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-    .stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .stat .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
-    .chip { display: inline-block; background: #e8edff; color: var(--brand-dark);
-      border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; margin: 2px 4px 2px 0; }
-    .note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+    /* ---------- stat tiles ---------- */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+    .stat { background: linear-gradient(180deg, #fff, #f7f8ff); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .stat .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+    .stat .v { font-size: 26px; font-weight: 700; margin-top: 2px; color: var(--brand-dark); letter-spacing: -.02em; }
+    .stat .v small { font-size: 13px; color: var(--muted); font-weight: 600; }
 
+    .chip { display: inline-block; background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px;
+      padding: 2px 10px; font-size: 12.5px; font-weight: 600; margin: 2px 4px 2px 0; }
+
+    /* ---------- tables ---------- */
+    .tablewrap { overflow: auto; max-height: 560px; border: 1px solid var(--line); border-radius: 12px; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { position: sticky; top: 0; z-index: 1; background: #f1f3fb; font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+    tbody tr:nth-child(even) td { background: #fafbfe; }
+    tbody tr:hover td { background: var(--brand-soft); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .badge::before { font-size: 11px; }
+    .badge.available { background: var(--ok-bg); color: var(--ok); }
+    .badge.available::before { content: "\2713"; }
+    .badge.expired, .badge.not_on_licence { background: var(--bad-bg); color: var(--bad); }
+    .badge.expired::before, .badge.not_on_licence::before { content: "\2715"; }
+    .badge.unknown_age { background: var(--warn-bg); color: var(--warn); }
+    .badge.unknown_age::before { content: "?"; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 16px; }
+    .totals div { background: #f8f9fe; border: 1px solid var(--line); border-left: 4px solid var(--brand);
+      border-radius: 8px; padding: 9px 14px; font-size: 13.5px; }
+
+    /* ---------- report details ---------- */
+    details.rep { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fff; overflow: hidden; }
+    details.rep > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 10px; }
+    details.rep > summary::-webkit-details-marker { display: none; }
+    details.rep > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand);
+      transform: rotate(-45deg); transition: transform .15s; margin-right: 4px; }
+    details.rep[open] > summary::before { transform: rotate(45deg); }
+    details.rep > summary:hover { background: #f8f9fe; }
+    details.rep .inner { padding: 6px 22px 22px; border-top: 1px solid var(--line); }
+    h4 { margin: 22px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-dark); }
+
+    .ready { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; background: #fafbff; }
+    .ready ul.gaps { margin-top: 4px; }
     ul.gaps { list-style: none; padding: 0; margin: 0; }
-    ul.gaps li { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
-      margin-bottom: 8px; background: #fafbfd; }
+    ul.gaps li { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: #fff; font-size: 14px; }
     ul.gaps li b { font-family: Consolas, monospace; font-size: 13px; }
 
-    .tablewrap { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; font-size: 14px; }
-    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: #eef2fa; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-    tbody tr:hover { background: #f7f9fd; }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .badge.available { background: var(--ok-bg); color: var(--ok); }
-    .badge.expired, .badge.not_on_licence { background: var(--bad-bg); color: var(--bad); }
-    .badge.unknown_age { background: var(--warn-bg); color: var(--warn); }
+    /* playbook as a numbered timeline */
+    ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; position: relative; }
+    ol.steps li { counter-increment: s; position: relative; padding: 0 0 14px 44px; font-size: 14.5px; }
+    ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; z-index: 1; }
+    ol.steps li::after { content: ""; position: absolute; left: 14px; top: 28px; bottom: -2px; width: 2px; background: #d8dcf7; }
+    ol.steps li:last-child { padding-bottom: 0; }
+    ol.steps li:last-child::after { display: none; }
+    ol.steps i { color: var(--muted); font-size: 12.5px; }
 
-    .totals { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .totals div { background: #f7f9fd; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+    .hash { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; background: #f1f3fb;
+      border: 1px solid var(--line); padding: 10px 12px; border-radius: 8px; }
+    pre { background: #0b1020; color: #cfd9ff; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 12px; margin-top: 12px; max-height: 420px; }
+    details summary { cursor: pointer; }
 
-    details.rep { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; background: #fff; }
-    details.rep > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
-    details.rep .inner { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
-    .ready { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: #fafbfd; }
-    .ready ul.gaps { margin-top: 4px; }
-    ol.steps { margin: 0; padding-left: 20px; }
-    ol.steps i { color: var(--muted); }
-    .hash { font-family: Consolas, monospace; font-size: 12px; word-break: break-all;
-      background: #f3f5f9; padding: 8px 10px; border-radius: 8px; }
-    pre { background: #11182b; color: #d6e0ff; padding: 14px; border-radius: 8px;
-      overflow-x: auto; font-size: 12px; margin-top: 12px; }
-    h4 { margin: 18px 0 8px; font-size: 15px; }
-    footer { text-align: center; color: var(--muted); font-size: 12px; padding-bottom: 24px; }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 6px 0 30px; }
+
+    @media (max-width: 640px) {
+      header { padding-bottom: 54px; }
+      header h1 { font-size: 22px; }
+      .card { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <h1>Forensic Readiness Analyser</h1>
-      <p>Cloud account hijacking in SaaS: which evidence is still available?</p>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Forensic Readiness Analyser</h1>
+          <p class="sub">Cloud account hijacking in SaaS: which evidence is still available?</p>
+        </div>
+      </div>
+      <ol class="flow">
+        <li><b>1</b> Add reports</li>
+        <li><b>2</b> Set the delay</li>
+        <li><b>3</b> Check evidence per licence</li>
+        <li><b>4</b> Export the case file</li>
+      </ol>
     </div>
   </header>
 
@@ -97,21 +176,29 @@
         {% csrf_token %}
         <textarea name="text" placeholder="Paste incident report text here...">{{ text_input }}</textarea>
         <div class="row">
-          <label>Upload files (select many):
-            <input type="file" name="files" id="files" accept=".txt" multiple></label>
-          <label>Days between discovery and investigation:
-            <input type="number" name="delay" id="delay" value="{{ delay }}" min="0"></label>
+          <div class="field">
+            <label for="files">Upload files (select many)</label>
+            <input type="file" name="files" id="files" accept=".txt" multiple>
+          </div>
+          <div class="field small">
+            <label for="delay">Days between discovery and investigation</label>
+            <input type="number" name="delay" id="delay" value="{{ delay }}" min="0">
+          </div>
         </div>
         <div id="picked"></div>
-        <button type="submit" style="margin-top:12px">Analyse</button>
+        <button type="submit" id="go" style="margin-top:14px">Analyse</button>
       </form>
     </div>
 
     {% if count %}
     <div class="card">
-      <h2>Summary: {{ count }} report{{ count|pluralize }} analysed</h2>
+      <h2>Summary</h2>
       <p class="note">Delay used: {{ delay }} days (added to each report's attack duration to get the evidence age).</p>
-      <div class="tablewrap" style="margin-top:12px">
+      <div class="stats">
+        <div class="stat"><div class="k">Reports analysed</div><div class="v">{{ count }}</div></div>
+        <div class="stat"><div class="k">Delay used</div><div class="v">{{ delay }} <small>days</small></div></div>
+      </div>
+      <div class="tablewrap">
         <table>
           <thead>
             <tr>
@@ -135,10 +222,10 @@
           </tbody>
         </table>
       </div>
-      <div class="row" style="margin-top:16px">
-        <button type="button" id="dl-summary">Download summary (CSV)</button>
-        <button type="button" id="dl-register">Download evidence register (CSV)</button>
-        <button type="button" id="dl-json">Download full results (JSON)</button>
+      <div class="actions">
+        <button type="button" class="secondary" id="dl-summary">Download summary (CSV)</button>
+        <button type="button" class="secondary" id="dl-register">Download evidence register (CSV)</button>
+        <button type="button" class="secondary" id="dl-json">Download full results (JSON)</button>
       </div>
       {{ export|json_script:"export-data" }}
       <div class="totals">
@@ -150,7 +237,7 @@
 
     <div class="card">
       <h2>Report details</h2>
-      <p class="hint">Click a report to open its full evidence register and case file.</p>
+      <p class="hint">Click a report to open its readiness, evidence register and case file.</p>
       {% for r in results %}
       <details class="rep" {% if count == 1 %}open{% endif %}>
         <summary>{{ forloop.counter }}. {{ r.name }}</summary>
@@ -286,6 +373,12 @@
         save("readiness_full_results_" + stamp + ".json", JSON.stringify(data, null, 2), "application/json");
       };
     })();
+
+    // Show a working state after pressing Analyse.
+    document.getElementById("f").addEventListener("submit", function () {
+      var b = document.getElementById("go");
+      if (b) { b.classList.add("busy"); b.textContent = "Analysing..."; }
+    });
 
     // Show the names of the selected files before pressing Analyse.
     document.getElementById("files").addEventListener("change", function () {
