@@ -28,7 +28,7 @@ microsoft_ascii_smuggling_crosses_over_from_ai_prompt_inject,vendor_research,m36
 expel_seven_ways_to_spot_business_email_compromise_microsoft,not_incident,m365,0,0,0,0,0,,"how-to detection guide, no specific incident"
 securelist_108692,not_incident,none,0,0,0,0,0,,annual spam and phishing statistics
 securelist_109158,not_incident,none,0,0,0,0,0,,IPFS phishing trend article
-securelist_120251,vendor_research,both,1,0,1,1,0,,"ToddyCat part 2, steals browser data and OAuth tokens; MFA bypass via cookies"
+securelist_120251,vendor_research,google,1,0,1,1,0,,"ToddyCat part 2, steals browser data and OAuth tokens; MFA bypass via cookies"
 securelist_120832,vendor_research,m365,1,0,0,1,0,,AitM through cloud platforms plus statistics; targets Microsoft login via AitM proxy; Microsoft otherwise mentioned in passing
 microsoft_malicious_oauth_applications_used_to_compromise_em,vendor_research,m365,1,1,1,0,1,,"credential stuffing on admins without MFA, malicious OAuth app and connector; check your rule on stuffing vs spraying"
 microsoft_ice_phishing_on_the_blockchain,vendor_research,none,0,0,0,0,0,,"web3 wallet phishing, out of scope"

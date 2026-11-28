@@ -25,6 +25,7 @@ expel_seven_ways_to_spot_business_email_compromise_microsoft,persistence,0,1
 securelist_108692,credential_theft,0,1
 securelist_109158,platform,none,m365
 securelist_109158,credential_theft,0,1
+securelist_120251,platform,google,google;m365
 securelist_120251,credential_theft,1,0
 securelist_120251,mfa_bypass,1,0
 microsoft_ice_phishing_on_the_blockchain,platform,none,m365
