@@ -1,0 +1,106 @@
+{
+  "report_id": "huntress_token_replay",
+  "platforms": [
+    "m365"
+  ],
+  "techniques": [
+    "credential_theft",
+    "password_spraying",
+    "oauth_abuse",
+    "mfa_bypass",
+    "persistence"
+  ],
+  "duration_days": 70,
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Confirm and scope the incident",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 2,
+      "name": "List the evidence that is needed",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 3,
+      "name": "Preserve evidence: export logs and record a hash, before changing anything",
+      "iso_class": "Acquisitive"
+    },
+    {
+      "step": 4,
+      "name": "Contain: reset passwords, revoke sessions, remove rules and app consents",
+      "iso_class": "Response"
+    },
+    {
+      "step": 5,
+      "name": "Rebuild the timeline from the evidence that is available",
+      "iso_class": "Investigative"
+    },
+    {
+      "step": 6,
+      "name": "Record the evidence gaps and write the report",
+      "iso_class": "Concurrent"
+    }
+  ],
+  "evidence_register": [
+    {
+      "profile": "m365_e3",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "expired"
+    },
+    {
+      "profile": "m365_e3",
+      "evidence": "audit_log",
+      "kept_days": 180,
+      "status": "available"
+    },
+    {
+      "profile": "m365_e5",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "expired"
+    },
+    {
+      "profile": "m365_e5",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "available"
+    },
+    {
+      "profile": "m365_e3_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "available"
+    },
+    {
+      "profile": "m365_e3_export",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "available"
+    },
+    {
+      "profile": "m365_e5_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "available"
+    },
+    {
+      "profile": "m365_e5_export",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "available"
+    }
+  ],
+  "gap_statements": {
+    "m365_e3": "1 of 2 needed logs are not available (signin_logs)",
+    "m365_e5": "1 of 2 needed logs are not available (signin_logs)",
+    "m365_e3_export": "0 of 2 needed logs are not available",
+    "m365_e5_export": "0 of 2 needed logs are not available"
+  },
+  "iso_check": {
+    "preserve_before_contain": true
+  },
+  "case_sha256": "851e0b27bbcea543fd2f7ab9eb80975581034fb1ac14ee952e4e3e8ec5ba2e85"
+}

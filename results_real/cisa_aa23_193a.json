@@ -1,0 +1,51 @@
+{
+  "report_id": "cisa_aa23_193a",
+  "platforms": [
+    "m365"
+  ],
+  "techniques": [],
+  "duration_days": null,
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Confirm and scope the incident",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 2,
+      "name": "List the evidence that is needed",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 3,
+      "name": "Preserve evidence: export logs and record a hash, before changing anything",
+      "iso_class": "Acquisitive"
+    },
+    {
+      "step": 4,
+      "name": "Contain: reset passwords, revoke sessions, remove rules and app consents",
+      "iso_class": "Response"
+    },
+    {
+      "step": 5,
+      "name": "Rebuild the timeline from the evidence that is available",
+      "iso_class": "Investigative"
+    },
+    {
+      "step": 6,
+      "name": "Record the evidence gaps and write the report",
+      "iso_class": "Concurrent"
+    }
+  ],
+  "evidence_register": [],
+  "gap_statements": {
+    "m365_e3": "0 of 0 needed logs are not available",
+    "m365_e5": "0 of 0 needed logs are not available",
+    "m365_e3_export": "0 of 0 needed logs are not available",
+    "m365_e5_export": "0 of 0 needed logs are not available"
+  },
+  "iso_check": {
+    "preserve_before_contain": true
+  },
+  "case_sha256": "b902615afa14d3987f30505169873aea45b86b13a577b29170afba1dd7c89a49"
+}

@@ -1,0 +1,78 @@
+{
+  "report_id": "cisa_aa24_046a",
+  "platforms": [
+    "m365"
+  ],
+  "techniques": [
+    "credential_theft"
+  ],
+  "duration_days": null,
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Confirm and scope the incident",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 2,
+      "name": "List the evidence that is needed",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 3,
+      "name": "Preserve evidence: export logs and record a hash, before changing anything",
+      "iso_class": "Acquisitive"
+    },
+    {
+      "step": 4,
+      "name": "Contain: reset passwords, revoke sessions, remove rules and app consents",
+      "iso_class": "Response"
+    },
+    {
+      "step": 5,
+      "name": "Rebuild the timeline from the evidence that is available",
+      "iso_class": "Investigative"
+    },
+    {
+      "step": 6,
+      "name": "Record the evidence gaps and write the report",
+      "iso_class": "Concurrent"
+    }
+  ],
+  "evidence_register": [
+    {
+      "profile": "m365_e3",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e3_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "unknown_age"
+    }
+  ],
+  "gap_statements": {
+    "m365_e3": "1 of 1 needed logs are not available (signin_logs)",
+    "m365_e5": "1 of 1 needed logs are not available (signin_logs)",
+    "m365_e3_export": "1 of 1 needed logs are not available (signin_logs)",
+    "m365_e5_export": "1 of 1 needed logs are not available (signin_logs)"
+  },
+  "iso_check": {
+    "preserve_before_contain": true
+  },
+  "case_sha256": "6ee5e0031950d432a2558403b244904010db3c4d213f72df442e5261d66e26de"
+}

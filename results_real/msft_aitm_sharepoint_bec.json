@@ -1,0 +1,104 @@
+{
+  "report_id": "msft_aitm_sharepoint_bec",
+  "platforms": [
+    "m365"
+  ],
+  "techniques": [
+    "credential_theft",
+    "mfa_bypass",
+    "persistence"
+  ],
+  "duration_days": null,
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Confirm and scope the incident",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 2,
+      "name": "List the evidence that is needed",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 3,
+      "name": "Preserve evidence: export logs and record a hash, before changing anything",
+      "iso_class": "Acquisitive"
+    },
+    {
+      "step": 4,
+      "name": "Contain: reset passwords, revoke sessions, remove rules and app consents",
+      "iso_class": "Response"
+    },
+    {
+      "step": 5,
+      "name": "Rebuild the timeline from the evidence that is available",
+      "iso_class": "Investigative"
+    },
+    {
+      "step": 6,
+      "name": "Record the evidence gaps and write the report",
+      "iso_class": "Concurrent"
+    }
+  ],
+  "evidence_register": [
+    {
+      "profile": "m365_e3",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e3",
+      "evidence": "audit_log",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5",
+      "evidence": "signin_logs",
+      "kept_days": 30,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e3_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e3_export",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5_export",
+      "evidence": "signin_logs",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "m365_e5_export",
+      "evidence": "audit_log",
+      "kept_days": 365,
+      "status": "unknown_age"
+    }
+  ],
+  "gap_statements": {
+    "m365_e3": "2 of 2 needed logs are not available (signin_logs, audit_log)",
+    "m365_e5": "2 of 2 needed logs are not available (signin_logs, audit_log)",
+    "m365_e3_export": "2 of 2 needed logs are not available (signin_logs, audit_log)",
+    "m365_e5_export": "2 of 2 needed logs are not available (signin_logs, audit_log)"
+  },
+  "iso_check": {
+    "preserve_before_contain": true
+  },
+  "case_sha256": "e5bcd2d9a040a679f5e779268922d35ad5758d827cd98bfe0948a769b66283d6"
+}

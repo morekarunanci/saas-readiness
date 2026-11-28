@@ -1,0 +1,1 @@
+A phishing email stole a password for an Office 365 mailbox. The incident lasted 3 days.

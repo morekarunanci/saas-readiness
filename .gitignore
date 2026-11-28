@@ -1,0 +1,30 @@
+$g = @'
+# Python / Django
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+*.log
+
+# Downloaded report texts: analysis only, do not republish
+reports/
+
+# Local backups and archives
+aws_backup/
+aws_pkg/
+*.tgz
+*.zip
+
+# AWS / SAM build output
+.aws-sam/
+samconfig.toml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@
+[IO.File]::WriteAllText((Join-Path (Get-Location) ".gitignore"), $g)

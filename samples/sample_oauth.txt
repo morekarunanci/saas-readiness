@@ -1,0 +1,1 @@
+Attackers used a phishing email to steal credentials. The user then approved a malicious app in Microsoft 365 through an OAuth consent screen. The attackers created an inbox rule in Outlook to forward mail. The intrusion lasted 45 days before it was found.

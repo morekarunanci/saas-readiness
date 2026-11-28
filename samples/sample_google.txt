@@ -1,0 +1,1 @@
+The attacker ran a password spraying attack against Gmail accounts in Google Workspace. They also used a malicious app with OAuth access. The actor remained undetected for three months.

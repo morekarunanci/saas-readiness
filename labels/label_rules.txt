@@ -1,0 +1,18 @@
+LABEL RULES (how the hand labels were made)
+Written 15 Nov 2026. Labels are made by reading the report only, not by looking at the tool output.
+
+platform_true: m365, google, both or none. Only the platform that was attacked counts. A name used only as a fake lure page (for example a Google Drive lure) does not count.
+
+credential_theft = 1 if the attacker stole or used valid passwords or session tokens. Stolen tokens count.
+
+password_spraying = 1 only if the attacker guessed passwords on many accounts. "Token spraying" does not count.
+
+oauth_abuse = 1 if the attacker abused OAuth, app consent or device code login. Device code phishing counts. Using normal Microsoft app logins does not count. Advice and warnings do not count.
+
+mfa_bypass = 1 only if the attacker got past MFA that was in place. If the account had no MFA, it is 0.
+
+persistence = 1 only if the attacker created or kept a way to stay in or return: new device registration, new MFA method, app consent, external forwarding, or access that continued after a reset or remediation. A rule that only hides or deletes mail does not count.
+
+duration_days_true: a number only if the report states how long this attacker was inside. Week = 7 days, month = 30 days. Ignore averages and medians across many cases, log retention numbers, and campaign length across many victims. Leave empty if not stated.
+
+General: a technique counts only if the report says the attacker did it. Advice, warnings and comparisons do not count.

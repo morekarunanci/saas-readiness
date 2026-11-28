@@ -1,0 +1,128 @@
+{
+  "report_id": "blackpanda_gws_hijack",
+  "platforms": [
+    "google"
+  ],
+  "techniques": [
+    "credential_theft",
+    "password_spraying",
+    "oauth_abuse"
+  ],
+  "duration_days": null,
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Confirm and scope the incident",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 2,
+      "name": "List the evidence that is needed",
+      "iso_class": "Initialization"
+    },
+    {
+      "step": 3,
+      "name": "Preserve evidence: export logs and record a hash, before changing anything",
+      "iso_class": "Acquisitive"
+    },
+    {
+      "step": 4,
+      "name": "Contain: reset passwords, revoke sessions, remove rules and app consents",
+      "iso_class": "Response"
+    },
+    {
+      "step": 5,
+      "name": "Rebuild the timeline from the evidence that is available",
+      "iso_class": "Investigative"
+    },
+    {
+      "step": 6,
+      "name": "Record the evidence gaps and write the report",
+      "iso_class": "Concurrent"
+    }
+  ],
+  "evidence_register": [
+    {
+      "profile": "google_business",
+      "evidence": "login_events",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_business",
+      "evidence": "oauth_events",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_business",
+      "evidence": "oauth_api_events",
+      "kept_days": null,
+      "status": "not_on_licence"
+    },
+    {
+      "profile": "google_enterprise",
+      "evidence": "login_events",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_enterprise",
+      "evidence": "oauth_events",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_enterprise",
+      "evidence": "oauth_api_events",
+      "kept_days": 180,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_business_export",
+      "evidence": "login_events",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_business_export",
+      "evidence": "oauth_events",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_business_export",
+      "evidence": "oauth_api_events",
+      "kept_days": null,
+      "status": "not_on_licence"
+    },
+    {
+      "profile": "google_enterprise_export",
+      "evidence": "login_events",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_enterprise_export",
+      "evidence": "oauth_events",
+      "kept_days": 365,
+      "status": "unknown_age"
+    },
+    {
+      "profile": "google_enterprise_export",
+      "evidence": "oauth_api_events",
+      "kept_days": 365,
+      "status": "unknown_age"
+    }
+  ],
+  "gap_statements": {
+    "google_business": "3 of 3 needed logs are not available (login_events, oauth_events, oauth_api_events)",
+    "google_enterprise": "3 of 3 needed logs are not available (login_events, oauth_events, oauth_api_events)",
+    "google_business_export": "3 of 3 needed logs are not available (login_events, oauth_events, oauth_api_events)",
+    "google_enterprise_export": "3 of 3 needed logs are not available (login_events, oauth_events, oauth_api_events)"
+  },
+  "iso_check": {
+    "preserve_before_contain": true
+  },
+  "case_sha256": "6a815bf48b8e3dfa25c2aeb47eba16441576aff9c2cb65f8201401e0ccfdab47"
+}
