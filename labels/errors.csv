@@ -5,9 +5,9 @@ huntress_token_replay,password_spraying,0,1
 huntress_token_replay,oauth_abuse,1,0
 eye_multi_actor_bec,duration,21,(none)
 redcanary_inbox_heist,persistence,0,1
+trustedsec_bec,credential_theft,0,1
 trustedsec_bec,mfa_bypass,0,1
 trustedsec_bec,persistence,0,1
-sophos_aitm_m365,mfa_bypass,0,1
 sophos_break_aitm_chain,mfa_bypass,0,1
 sophos_break_aitm_chain,persistence,0,1
 sra_payroll_pirate,oauth_abuse,0,1
@@ -20,7 +20,6 @@ ic3_220217_cdc,credential_theft,1,0
 ic3_220217_cdc,password_spraying,1,0
 ic3_220217_cdc,persistence,1,0
 ic3_220217_cdc,duration,180,(none)
-kaspersky_google_oauth,platform,google;m365,google
 expel_seven_ways_to_spot_business_email_compromise_microsoft,credential_theft,0,1
 expel_seven_ways_to_spot_business_email_compromise_microsoft,persistence,0,1
 securelist_108692,credential_theft,0,1
@@ -28,13 +27,17 @@ securelist_109158,platform,none,m365
 securelist_109158,credential_theft,0,1
 securelist_120251,credential_theft,1,0
 securelist_120251,mfa_bypass,1,0
+microsoft_ice_phishing_on_the_blockchain,platform,none,m365
+microsoft_ice_phishing_on_the_blockchain,credential_theft,0,1
 microsoft_how_microsoft_incident_response_and_microsoft_defe,credential_theft,0,1
+microsoft_defending_saas_based_applications_against_shinyhun,platform,none,m365
 microsoft_trend_spotting_email_techniques_how_modern_phishin,credential_theft,0,1
 microsoft_microsoft_incident_response_lessons_on_preventing_,credential_theft,0,1
 microsoft_microsoft_incident_response_lessons_on_preventing_,oauth_abuse,0,1
 microsoft_microsoft_incident_response_lessons_on_preventing_,mfa_bypass,0,1
 microsoft_microsoft_incident_response_lessons_on_preventing_,persistence,0,1
 microsoft_chinese_threat_actor_storm_0940_uses_credentials_f,mfa_bypass,0,1
+microsoft_new_star_blizzard_spear_phishing_campaign_targets_,platform,none,m365
 microsoft_office_365_advanced_threat_protection_defense_for_,platform,none,m365
 microsoft_office_365_advanced_threat_protection_defense_for_,credential_theft,0,1
 microsoft_how_office_365_protects_your_organization_from_mod,credential_theft,0,1

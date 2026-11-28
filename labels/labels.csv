@@ -8,9 +8,9 @@ huntress_kali365,vendor_research,m365,1,0,1,1,1,,device code phishing; token the
 huntress_knight_office,vendor_research,m365,1,0,1,1,1,,AiTM session token theft; rogue device and WHfB key; device code page
 eye_multi_actor_bec,case_study,m365,1,0,0,1,1,21,two actors; both AiTM; inbox rule hid replies; just over three weeks = 21 days; OAuth only mentioned as advice
 redcanary_inbox_heist,vendor_research,m365,1,0,0,0,0,,credentials compromised; user had no MFA so no bypass; inbox rule only hid Amazon mail and was removed; access cut off
-trustedsec_bec,vendor_research,m365,1,0,0,0,0,,general article from many cases; M365 used as example; MFA bypass and OAuth only discussed as topics; lurk is dwell time not a persistence mechanism
+trustedsec_bec,not_incident,m365,0,0,0,0,0,,general investigation guide; no specific incident; MFA bypass and OAuth only discussed as topics
 ncc_phish_supper,vendor_research,m365,1,0,0,1,1,,12 accounts; fake login page; new authenticator at T+3 days; MFA satisfied but method uncertain; T+25 days is not total dwell time
-sophos_aitm_m365,case_study,m365,1,0,0,0,0,,fake login; credentials and session token stolen; MFA not mentioned so 0; 2 hours is case closing time not dwell time
+sophos_aitm_m365,case_study,m365,1,0,0,1,0,,fake login; credentials and session token stolen (AiTM); 2 hours is case closing time not dwell time
 sophos_break_aitm_chain,case_study,m365,1,0,0,0,0,,credentials entered on fake page; MFA advised later so likely not in place; inbox rules only hide replies; two hours is response time
 sra_payroll_pirate,vendor_research,m365,1,0,0,1,1,,AiTM token replay bypasses MFA; sign-ins repeated about every three hours in unremediated accounts; OAuth persistence only raised as a possibility
 blackpanda_gws_hijack,case_study,google,1,0,0,1,1,24,"valid creds, MFA passed once by device prompt, Android device kept access 22 Sep to 16 Oct (about 24 days); credential stuffing only 'likely' so spraying=0; no malicious OAuth app found"
@@ -19,8 +19,8 @@ ic3_241016_svr_cloud,advisory,m365,1,1,0,1,1,,"password spraying, MFA push bombi
 ic3_220217_cdc,advisory,m365,1,1,0,0,1,180,mostly on-prem; MFA bypass only a possibility; access at least six months = 180
 msft_code_of_conduct_aitm,vendor_research,m365,1,0,0,1,0,,AiTM token compromise; persistence not in excerpt
 doppel_google_sites_oauth,vendor_research,google,1,0,1,0,0,,abuses Google Sites and OAuth notification to phish Gmail users; file starts with Doppel menu text
-kaspersky_google_oauth,vendor_research,both,1,0,1,1,1,,"ToddyCat token theft via remote debug, OAuth access to mailbox, long-term persistence"
-expel_attack_trend_alert_aws_themed_credential_phishing_tech,vendor_research,other,1,0,0,0,0,,"AWS credential phishing, out of M365/Google scope (platform error in tool)"
+kaspersky_google_oauth,vendor_research,google,1,0,1,1,1,,"ToddyCat token theft via remote debug, OAuth access to mailbox, long-term persistence"
+expel_attack_trend_alert_aws_themed_credential_phishing_tech,vendor_research,none,1,0,0,0,0,,"AWS credential phishing, out of M365/Google scope (platform error in tool)"
 microsoft_franken_phish_todayzoo_built_from_other_phishing_k,vendor_research,m365,1,0,0,0,0,,phishing kit and credential harvesting campaigns
 expel_attacker_in_the_middle_phishing_how_attackers_bypass_m,vendor_research,m365,1,0,0,1,1,24,"AiTM, session cookie, inbox rule; attacker kept session 24 days"
 microsoft_threat_actors_misuse_oauth_applications_to_automat,vendor_research,m365,1,1,1,1,1,,"phishing and spraying, AiTM kit, OAuth apps for persistence"
@@ -29,16 +29,16 @@ expel_seven_ways_to_spot_business_email_compromise_microsoft,not_incident,m365,0
 securelist_108692,not_incident,none,0,0,0,0,0,,annual spam and phishing statistics
 securelist_109158,not_incident,none,0,0,0,0,0,,IPFS phishing trend article
 securelist_120251,vendor_research,both,1,0,1,1,0,,"ToddyCat part 2, steals browser data and OAuth tokens; MFA bypass via cookies"
-securelist_120832,vendor_research,m365,1,0,0,1,0,,AitM through cloud platforms plus statistics; platform word is only Entra
+securelist_120832,vendor_research,m365,1,0,0,1,0,,AitM through cloud platforms plus statistics; targets Microsoft login via AitM proxy; Microsoft otherwise mentioned in passing
 microsoft_malicious_oauth_applications_used_to_compromise_em,vendor_research,m365,1,1,1,0,1,,"credential stuffing on admins without MFA, malicious OAuth app and connector; check your rule on stuffing vs spraying"
-microsoft_ice_phishing_on_the_blockchain,vendor_research,other,0,0,0,0,0,,"web3 wallet phishing, out of scope"
+microsoft_ice_phishing_on_the_blockchain,vendor_research,none,0,0,0,0,0,,"web3 wallet phishing, out of scope"
 microsoft_how_microsoft_incident_response_and_microsoft_defe,not_incident,m365,0,0,0,0,0,,service blog with one customer story; mostly marketing
-microsoft_defending_saas_based_applications_against_shinyhun,vendor_research,other,1,1,1,0,1,,"Salesforce OAuth abuse, vishing, credential stuffing; platform is Salesforce, so maybe out of scope"
+microsoft_defending_saas_based_applications_against_shinyhun,vendor_research,none,1,1,1,0,1,,"Salesforce OAuth abuse, vishing, credential stuffing; platform is Salesforce, so maybe out of scope"
 microsoft_breaking_the_code_multi_stage_code_of_conduct_phis,vendor_research,m365,1,0,0,1,0,,DUPLICATE of msft_code_of_conduct_aitm (same article)
 microsoft_trend_spotting_email_techniques_how_modern_phishin,not_incident,m365,0,0,0,0,0,,"email trend article, no incident"
 microsoft_microsoft_incident_response_lessons_on_preventing_,not_incident,m365,0,0,0,0,0,,prevention guidance
 microsoft_chinese_threat_actor_storm_0940_uses_credentials_f,vendor_research,m365,1,1,0,0,0,,password spray from covert network; MFA only advice
-microsoft_new_star_blizzard_spear_phishing_campaign_targets_,vendor_research,other,1,0,0,0,0,,"WhatsApp targeting, out of scope"
+microsoft_new_star_blizzard_spear_phishing_campaign_targets_,vendor_research,none,1,0,0,0,0,,"WhatsApp targeting, out of scope"
 microsoft_from_cookie_theft_to_bec_attackers_use_aitm_phishi,vendor_research,m365,1,0,0,1,1,,"AiTM, cookie theft, inbox rule"
 microsoft_office_365_advanced_threat_protection_defense_for_,not_incident,none,0,0,0,0,0,,"Office exploit malware, not account takeover"
 microsoft_how_office_365_protects_your_organization_from_mod,not_incident,m365,0,0,0,0,0,,product marketing
